@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Для Эли</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600&display=swap">
+<style>
+  /* Layout: one narrow column like a folded card. Diamond on top, letter on a soft panel, a reply button, then three flip cards. A snow and sparkle canvas floats over everything. */
+  :root {
+    color-scheme: dark;
+    --bg: #241028;
+    --panel: #321536;
+    --rose: #ff9bbb;
+    --ice: #c9e8ff;
+    --periwinkle: #a9b4ff;
+    --pearl: #fff3f1;
+    --muted: #dcc4d9;
+    --ink: #3a1238;
+    --line: rgba(255, 190, 220, 0.2);
+    --font-script: 'Marck Script', 'Segoe Script', cursive;
+    --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 28rem at 50% -6rem, rgba(255, 155, 187, 0.22), transparent 70%),
+      radial-gradient(40rem 24rem at 100% 100%, rgba(169, 180, 255, 0.14), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--pearl);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    padding-block: 2.5rem 3.5rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  .page { max-width: 34rem; margin: 0 auto; display: flex; flex-direction: column; gap: 2.25rem; min-width: 0; position: relative; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .rise { animation: rise 0.8s ease-out backwards; animation-delay: calc(var(--n, 0) * 0.15s); }
+
+  .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+  .eyebrow { margin: 0; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+
+  .gem-wrap { position: relative; width: min(74vw, 300px); margin: 0.75rem 0 0.25rem; animation: rise 0.8s ease-out 0.15s backwards, bob 6s ease-in-out 1s infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .gem-btn { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: 1rem; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease-out; will-change: transform; }
+  .gem-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 6px; }
+  .gem { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 10px 28px rgba(255, 155, 187, 0.38)); }
+  .gem polygon { stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.3; stroke-linejoin: round; animation: glint 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.5s); }
+  .t1 { fill: var(--ice); fill-opacity: 0.6; }
+  .t2 { fill: var(--pearl); fill-opacity: 0.85; }
+  .t3 { fill: var(--rose); fill-opacity: 0.75; }
+  .t4 { fill: var(--periwinkle); fill-opacity: 0.7; }
+  .gem polygon.lit { animation: flash 0.9s ease-out; }
+  @keyframes glint { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
+  @keyframes flash { 0% { filter: brightness(1); } 25% { filter: brightness(2.4) drop-shadow(0 0 8px #fff); } 100% { filter: brightness(1); } }
+
+  .star { position: absolute; width: var(--s, 16px); height: var(--s, 16px); fill: var(--pearl); pointer-events: none; animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); opacity: 0; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+  h1 { margin: 0.5rem 0 0; font-family: var(--font-script); font-weight: 400; font-size: clamp(3.4rem, 17vw, 5rem); line-height: 1; color: var(--rose); cursor: pointer; animation: rise 0.8s ease-out 0.3s backwards, glow 3.5s ease-in-out infinite; -webkit-tap-highlight-color: transparent; user-select: none; }
+  @keyframes glow { 0%, 100% { text-shadow: 0 0 10px rgba(255, 155, 187, 0.25); } 50% { text-shadow: 0 0 26px rgba(255, 155, 187, 0.75); } }
+  h1 .ch { display: inline-block; }
+  h1.wave .ch { animation: hop 0.65s ease-out; animation-delay: calc(var(--k) * 0.09s); }
+  @keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-16px) rotate(-7deg); } }
+  .sub { margin: 0; font-family: var(--font-script); font-size: 1.6rem; color: var(--pearl); }
+  .tap-line { margin: 1rem 0 0; min-height: 3.4em; max-width: 24rem; font-size: 1.05rem; color: var(--pearl); text-wrap: balance; transition: opacity 0.25s ease; }
+  .tap-line.fade { opacity: 0; }
+  .hint { margin: 0; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-wrap: balance; max-width: 22rem; }
+  .secret { margin: 0.75rem 0 0; padding: 0.5rem 1.1rem; border: 1px solid var(--rose); border-radius: 999px; color: var(--rose); font-family: var(--font-script); font-size: 1.4rem; line-height: 1.3; text-wrap: balance; animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+  @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+
+  .letter { background: var(--panel); border: 1px solid var(--line); border-radius: 1.25rem; padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .letter p { margin: 0; max-width: 62ch; text-wrap: pretty; animation: rise 0.9s ease-out backwards; animation-delay: calc(var(--n, 0) * 0.4s + 0.7s); }
+  .letter .lead { font-size: 1.2rem; }
+  .letter .plea { font-family: var(--font-script); font-size: 2rem; line-height: 1.25; color: var(--rose); padding-top: 0.5rem; text-wrap: balance; transform-origin: left center; animation: rise 0.9s ease-out 2.1s backwards, beat 2.6s ease-in-out 3.2s infinite; }
+  @keyframes beat { 0%, 56%, 100% { transform: scale(1); } 14%, 42% { transform: scale(1.04); } 28% { transform: scale(1); } }
+
+  .reply { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+  .reply button { font: inherit; font-weight: 600; color: var(--ink); background: var(--rose); border: 0; border-radius: 999px; padding: 0.85rem 1.75rem; cursor: pointer; transition: transform 0.15s ease; animation: pulse 2.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 155, 187, 0.5); } 60% { box-shadow: 0 0 0 16px rgba(255, 155, 187, 0); } }
+  .reply button:hover { transform: translateY(-2px); }
+  .reply button:active { transform: scale(0.97); }
+  .reply button:focus-visible { outline: 2px solid var(--pearl); outline-offset: 4px; }
+  .answer { margin: 0; max-width: 26rem; color: var(--pearl); text-wrap: balance; animation: rise 0.6s ease-out backwards; }
+
+  .gifts { display: flex; flex-direction: column; gap: 0.6rem; text-align: center; }
+  .gifts h2 { margin: 0; font-family: var(--font-script); font-weight: 400; font-size: 2.1rem; line-height: 1.2; color: var(--rose); text-wrap: balance; }
+  .gifts-sub { margin: 0 0 0.5rem; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .cards { display: flex; flex-direction: column; gap: 0.9rem; }
+  .flip { position: relative; height: 8rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; border-radius: 1.1rem; }
+  .flip:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+  .flip .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.8rem; border-radius: 1.1rem; padding: 1rem 1.25rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .front { background: linear-gradient(135deg, #4a1d4d, #321536); border: 1px solid var(--line); color: var(--pearl); }
+  .front::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%); background-size: 250% 100%; animation: sheen 3.8s ease-in-out infinite; }
+  @keyframes sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+  .front svg { width: 2rem; height: 1.7rem; flex: none; }
+  .back { transform: rotateY(180deg); background: linear-gradient(135deg, var(--rose), #ffc4d8); color: var(--ink); font-weight: 600; font-size: 0.98rem; line-height: 1.45; }
+  .finale { margin: 0.75rem 0 0; font-family: var(--font-script); font-size: 1.7rem; line-height: 1.3; color: var(--rose); text-wrap: balance; animation: pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.9rem; }
+  footer b { display: block; font-family: var(--font-script); font-weight: 400; font-size: 1.6rem; color: var(--rose); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .gem-wrap, h1, h1.wave .ch, .gem polygon, .letter p, .letter .plea, .reply button, .answer, .secret, .finale, .front::after { animation: none; }
+    .star { animation: none; opacity: 0.8; transform: none; }
+    .tap-line, .gem-btn, .flip .inner, .reply button { transition: none; }
+    #fx { display: none; }
+  }
+</style>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="page">
+  <header class="hero">
+    <p class="eyebrow rise" style="--n:0">для самой любимой</p>
+
+    <div class="gem-wrap" id="gemWrap">
+      <svg class="star" style="left:-6%; top:6%; --s:18px; --d:0s" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/></svg>
+      <svg class="star" style="right:-4%; top:-2%; --s:14px; --d:0.9s" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/></svg>
+      <svg class="star" style="right:-10%; top:48%; --s:20px; --d:1.7s" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/></svg>
+      <svg class="star" style="left:-2%; top:62%; --s:12px; --d:2.3s" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/></svg>
+      <svg class="star" style="left:46%; bottom:-8%; --s:14px; --d:1.2s" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/></svg>
+
+      <button class="gem-btn" id="gemBtn" type="button" aria-label="Брильянтик. Нажми на грань, чтобы прочитать следующую строчку">
+        <svg class="gem" viewBox="0 0 240 200" aria-hidden="true">
+          <polygon class="t4" style="--i:0" points="15,75 60,20 70,75"/>
+          <polygon class="t1" style="--i:1" points="60,20 95,20 70,75"/>
+          <polygon class="t3" style="--i:2" points="95,20 120,75 70,75"/>
+          <polygon class="t2" style="--i:3" points="95,20 145,20 120,75"/>
+          <polygon class="t1" style="--i:4" points="145,20 170,75 120,75"/>
+          <polygon class="t3" style="--i:5" points="145,20 180,20 170,75"/>
+          <polygon class="t4" style="--i:6" points="180,20 225,75 170,75"/>
+          <polygon class="t3" style="--i:7" points="15,75 70,75 120,185"/>
+          <polygon class="t1" style="--i:8" points="70,75 120,75 120,185"/>
+          <polygon class="t4" style="--i:9" points="120,75 170,75 120,185"/>
+          <polygon class="t1" style="--i:10" points="170,75 225,75 120,185"/>
+        </svg>
+      </button>
+    </div>
+
+    <h1 id="name">Эля</h1>
+    <p class="sub rise" style="--n:3">мой брильянтик</p>
+    <p class="tap-line rise" style="--n:4" id="tapLine" aria-live="polite">Я сразу понял, что ты брильянтик.</p>
+    <p class="hint rise" style="--n:5">нажимай на грани, на имя и на карточки внизу</p>
+    <p class="secret" id="secret" hidden>Ты нашла секрет: ты у меня одна такая.</p>
+  </header>
+
+  <article class="letter">
+    <p class="lead" style="--n:0">Эля, я сразу понял, что ты брильянтик. Ты такая красивая, что мне сложно сдерживать эмоции.</p>
+    <p style="--n:1">Поэтому иногда я зависаю и впадаю в ступор. Это не потому, что мне всё равно. Просто чувств так много, что слова не находятся.</p>
+    <p style="--n:2">Но я всё равно тебя люблю, моя принцесса. Ты для меня что-то большее, чем я умею сказать.</p>
+    <p class="plea">Только, пожалуйста, не бросай меня.</p>
+  </article>
+
+  <section class="reply">
+    <button type="button" id="replyBtn">Нажми, если веришь мне</button>
+    <p class="answer" id="answer" hidden>Я здесь. Иногда я подвисаю, но я никуда не исчезаю, и моя любовь к тебе настоящая.</p>
+  </section>
+
+  <section class="gifts">
+    <h2>Три подарка для принцессы</h2>
+    <p class="gifts-sub">нажми на карточку, чтобы открыть</p>
+    <div class="cards">
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face front"><svg viewBox="0 0 40 34" aria-hidden="true"><polygon points="6,2 34,2 40,12 20,34 0,12" fill="#c9e8ff" fill-opacity="0.8"/></svg><span>Подарок</span></span>
+          <span class="face back">Ты моя сладость. Что я подготовил к Новому году, скажу потом: привезу в следующем году, сейчас подарок в пути.</span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face front"><svg viewBox="0 0 40 34" aria-hidden="true"><polygon points="6,2 34,2 40,12 20,34 0,12" fill="#ff9bbb" fill-opacity="0.85"/></svg><span>Подарок</span></span>
+          <span class="face back">Безлимит. Если так хочешь меня накрасить, давай, только не на камеру: я стесняшка.</span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face front"><svg viewBox="0 0 40 34" aria-hidden="true"><polygon points="6,2 34,2 40,12 20,34 0,12" fill="#a9b4ff" fill-opacity="0.85"/></svg><span>Подарок</span></span>
+          <span class="face back">Дарю эту виртуальную открыточку. Может, созвонимся вечером?</span>
+        </span>
+      </button>
+    </div>
+    <p class="finale" id="finale" hidden>Самое главное я уже сказал. Я тебя люблю, Эля.</p>
+  </section>
+
+  <footer>
+    <b>С любовью</b>
+    8 декабря 2026
+  </footer>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('fx');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0;
+  var colors = ['255,243,241', '255,155,187', '201,232,255', '169,180,255'];
+  var amb = [];
+  var parts = [];
+  var last = 0;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick() { return colors[(Math.random() * colors.length) | 0]; }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function starPath(r) {
+    ctx.beginPath();
+    for (var k = 0; k < 8; k++) {
+      var rr = k % 2 === 0 ? r : r * 0.28;
+      var a = k * Math.PI / 4 - Math.PI / 2;
+      var px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+  function diamondPath(r) {
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.7, -r * 0.5);
+    ctx.lineTo(-r * 0.35, -r);
+    ctx.lineTo(r * 0.35, -r);
+    ctx.lineTo(r * 0.7, -r * 0.5);
+    ctx.lineTo(0, r);
+    ctx.closePath();
+  }
+  function heartPath(r) {
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.4);
+    ctx.bezierCurveTo(-r * 1.1, -r * 0.3, -r * 0.55, -r * 1.05, 0, -r * 0.4);
+    ctx.bezierCurveTo(r * 0.55, -r * 1.05, r * 1.1, -r * 0.3, 0, r * 0.4);
+    ctx.closePath();
+  }
+
+  function spawn(x, y, type, n, o) {
+    if (reduce) return;
+    o = o || {};
+    for (var i = 0; i < n; i++) {
+      var a = rnd(0, Math.PI * 2);
+      var sp = rnd(o.min || 1, o.max || 4);
+      parts.push({
+        type: type, x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp + (o.up || 0),
+        g: o.g || 0, d: o.d || 1,
+        life: 0, max: rnd(o.lmin || 600, o.lmax || 1000),
+        size: rnd(o.smin || 5, o.smax || 11),
+        rot: type === 'heart' ? rnd(-0.3, 0.3) : rnd(0, 6.28),
+        vr: type === 'heart' ? 0 : rnd(-0.08, 0.08),
+        c: pick()
+      });
+    }
+  }
+
+  function rain(n) {
+    if (reduce) return;
+    for (var i = 0; i < n; i++) {
+      parts.push({
+        type: 'diamond', x: rnd(0, W), y: rnd(-H * 0.6, -10),
+        vx: rnd(-0.4, 0.4), vy: rnd(1.6, 3.6), g: 0, d: 1,
+        life: 0, max: 14000, size: rnd(7, 15),
+        rot: rnd(-0.5, 0.5), vr: rnd(-0.03, 0.03), c: pick()
+      });
+    }
+  }
+
+  function hearts(x, y, n) {
+    spawn(x, y, 'heart', n, { min: 0.6, max: 2.6, up: -2.4, g: -0.012, d: 0.985, lmin: 1500, lmax: 2400, smin: 9, smax: 18 });
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    var dt = Math.min(3, (now - last) / 16.667 || 1);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+
+    var i, s;
+    for (i = 0; i < amb.length; i++) {
+      s = amb[i];
+      s.ph += 0.02 * dt;
+      s.x += Math.sin(s.ph) * s.sw * dt * 0.5;
+      if (s.k === 'dot') {
+        s.y += s.vy * dt;
+        if (s.y > H + 6) { s.y = -6; s.x = rnd(0, W); }
+        ctx.fillStyle = 'rgba(255,243,241,' + s.a + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      } else {
+        s.y += s.vy * dt;
+        if (s.y < -20) { s.y = H + 20; s.x = rnd(0, W); }
+        ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(Math.sin(s.ph) * 0.3);
+        ctx.fillStyle = 'rgba(255,155,187,' + s.a + ')';
+        heartPath(s.r); ctx.fill(); ctx.restore();
+      }
+    }
+
+    for (i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.life += dt * 16.667;
+      if (p.life >= p.max || p.y > H + 40 || p.y < -80) { parts.splice(i, 1); continue; }
+      if (p.d !== 1) { var f = Math.pow(p.d, dt); p.vx *= f; p.vy *= f; }
+      p.vy += p.g * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      var al = Math.max(0, Math.min(1, (1 - p.life / p.max) * 1.8));
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = 'rgba(' + p.c + ',' + al + ')';
+      if (p.type === 'star') starPath(p.size);
+      else if (p.type === 'diamond') diamondPath(p.size);
+      else heartPath(p.size);
+      ctx.fill();
+      if (p.type === 'diamond') { ctx.strokeStyle = 'rgba(255,255,255,' + (al * 0.7) + ')'; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.restore();
+    }
+  }
+
+  if (!reduce) {
+    resize();
+    window.addEventListener('resize', resize);
+    var dots = Math.round(Math.min(70, Math.max(30, W / 9)));
+    for (var d = 0; d < dots; d++) amb.push({ k: 'dot', x: rnd(0, W), y: rnd(0, H), r: rnd(0.8, 2.6), vy: rnd(0.25, 0.8), ph: rnd(0, 6.28), sw: rnd(0.3, 0.9), a: rnd(0.25, 0.65) });
+    for (var h = 0; h < 8; h++) amb.push({ k: 'heart', x: rnd(0, W), y: rnd(0, H), r: rnd(5, 9), vy: -rnd(0.2, 0.5), ph: rnd(0, 6.28), sw: rnd(0.3, 0.7), a: rnd(0.22, 0.42) });
+    requestAnimationFrame(function (t) { last = t; frame(t); });
+  }
+
+  /* sparkle trail and diamond tilt follow the finger or cursor */
+  var gemWrap = document.getElementById('gemWrap');
+  var gemBtn = document.getElementById('gemBtn');
+  var lx = -100, ly = -100;
+  window.addEventListener('pointermove', function (e) {
+    if (reduce) return;
+    var nx = (e.clientX / W - 0.5) * 2;
+    var ny = (e.clientY / H - 0.5) * 2;
+    gemBtn.style.transform = 'perspective(700px) rotateY(' + (nx * 16).toFixed(1) + 'deg) rotateX(' + (-ny * 12).toFixed(1) + 'deg)';
+    if (Math.hypot(e.clientX - lx, e.clientY - ly) > 16) {
+      lx = e.clientX; ly = e.clientY;
+      spawn(e.clientX, e.clientY, 'star', 1, { min: 0.2, max: 0.8, g: 0.03, lmin: 500, lmax: 850, smin: 5, smax: 10 });
+    }
+  });
+  document.documentElement.addEventListener('pointerleave', function () { gemBtn.style.transform = ''; });
+
+  /* the diamond */
+  var lines = [
+    'Я сразу понял, что ты брильянтик.',
+    'Ты такая красивая, что мне сложно сдерживать эмоции.',
+    'Когда чувств слишком много, я зависаю. Это всё про тебя.',
+    'Я тебя люблю, моя принцесса.',
+    'Ты для меня что-то большее.',
+    'Только, пожалуйста, не бросай меня.'
+  ];
+  var idx = 0, taps = 0, secretShown = false;
+  var tapLine = document.getElementById('tapLine');
+  var secret = document.getElementById('secret');
+  var facets = Array.prototype.slice.call(gemBtn.querySelectorAll('polygon'));
+  facets.forEach(function (f) {
+    f.addEventListener('animationend', function (ev) { if (ev.animationName === 'flash') f.classList.remove('lit'); });
+  });
+
+  gemBtn.addEventListener('click', function (e) {
+    var target = e.target && e.target.closest ? e.target.closest('polygon') : null;
+    if (!target) target = facets[Math.floor(Math.random() * facets.length)];
+    target.classList.remove('lit');
+    void target.getBoundingClientRect();
+    target.classList.add('lit');
+
+    var box = gemWrap.getBoundingClientRect();
+    var x = e.clientX || box.left + box.width / 2;
+    var y = e.clientY || box.top + box.height / 2;
+    spawn(x, y, 'star', 12, { min: 1.5, max: 5, d: 0.96, lmin: 500, lmax: 900, smin: 6, smax: 13 });
+
+    idx = (idx + 1) % lines.length;
+    if (reduce) { tapLine.textContent = lines[idx]; }
+    else {
+      tapLine.classList.add('fade');
+      setTimeout(function () { tapLine.textContent = lines[idx]; tapLine.classList.remove('fade'); }, 220);
+    }
+
+    taps++;
+    if (taps >= 6 && !secretShown) {
+      secretShown = true;
+      secret.hidden = false;
+      rain(45);
+    }
+  });
+
+  /* the name */
+  var h1 = document.getElementById('name');
+  var word = h1.textContent;
+  h1.setAttribute('aria-label', word);
+  h1.textContent = '';
+  word.split('').forEach(function (ch, k) {
+    var sp = document.createElement('span');
+    sp.className = 'ch';
+    sp.setAttribute('aria-hidden', 'true');
+    sp.style.setProperty('--k', k);
+    sp.textContent = ch;
+    h1.appendChild(sp);
+  });
+  var waveTimer = null;
+  h1.addEventListener('click', function () {
+    h1.classList.remove('wave');
+    void h1.offsetWidth;
+    h1.classList.add('wave');
+    clearTimeout(waveTimer);
+    waveTimer = setTimeout(function () { h1.classList.remove('wave'); }, 1100);
+    var r = h1.getBoundingClientRect();
+    hearts(r.left + r.width / 2, r.top + r.height / 2, 12);
+  });
+
+  /* the reply */
+  var replyBtn = document.getElementById('replyBtn');
+  var answer = document.getElementById('answer');
+  replyBtn.addEventListener('click', function () {
+    answer.hidden = false;
+    var r = replyBtn.getBoundingClientRect();
+    hearts(r.left + r.width / 2, r.top + r.height / 2, 26);
+  });
+
+  /* the three gifts */
+  var flips = Array.prototype.slice.call(document.querySelectorAll('.flip'));
+  var opened = 0, finaleShown = false;
+  var finale = document.getElementById('finale');
+  flips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      if (on) { b.setAttribute('aria-pressed', 'false'); return; }
+      b.setAttribute('aria-pressed', 'true');
+      var r = b.getBoundingClientRect();
+      hearts(r.left + r.width / 2, r.top + r.height / 2, 10);
+      if (!b.dataset.seen) { b.dataset.seen = '1'; opened++; }
+      if (opened >= flips.length && !finaleShown) {
+        finaleShown = true;
+        finale.hidden = false;
+        rain(60);
+      }
+    });
+  });
+})();
+</script>
+
+</body></html>
